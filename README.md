@@ -183,6 +183,7 @@ Scanned and handwritten submissions are not reliably supported yet. A PDF must c
 - [Complete user guide](docs/USER_GUIDE.md)
 - [Feature inventory and roadmap](FEATURES.md)
 - [Testing and acceptance guide](docs/TESTING.md)
+- [Team collaboration plan](docs/COLLABORATION_PLAN.md)
 - [Render and Neon deployment guide](docs/RENDER_NEON_DEPLOYMENT.md)
 - [Product review and roadmap](PRODUCT_REVIEW_AND_ROADMAP.md)
 

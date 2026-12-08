@@ -1,0 +1,8 @@
+Q1 (0 points): No credit: blank or incorrect without qualifying work.
+Q1 (2 points): Correctly computes the intermediate stock after delivery.
+Q1 (4 points): Sets up both movements correctly but makes a minor arithmetic error.
+Q1 (5 points): Shows the delivery and handout in the calculation and obtains 35 kits.
+Q2 (0 points): No credit: blank or incorrect without qualifying work.
+Q2 (2 points): Correctly finds that 27 kits are available after the reservation.
+Q2 (4 points): Finds five full packs but omits or miscomputes the loose kits.
+Q2 (5 points): Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits.

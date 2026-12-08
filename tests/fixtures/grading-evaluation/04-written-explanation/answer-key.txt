@@ -1,0 +1,8 @@
+Q1 (0 points): No credit: blank or incorrect without qualifying work.
+Q1 (2 points): Describes booking the last seat without an observable expected result.
+Q1 (4 points): Expects the booking to succeed but omits the final booked count.
+Q1 (5 points): Books one seat from the stated setup and expects a success confirmation and a booked count of 12.
+Q2 (0 points): No credit: blank or incorrect without qualifying work.
+Q2 (2 points): Attempts one extra booking without giving the expected result.
+Q2 (4 points): Expects rejection but does not check the resulting booking count.
+Q2 (5 points): Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12.

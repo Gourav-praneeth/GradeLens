@@ -1,0 +1,291 @@
+{
+  "rubric": [
+    {
+      "label": "Q1",
+      "maxPoints": 5,
+      "fullCreditDescription": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Describes booking the last seat without an observable expected result."
+        },
+        {
+          "points": 4,
+          "description": "Expects the booking to succeed but omits the final booked count."
+        }
+      ]
+    },
+    {
+      "label": "Q2",
+      "maxPoints": 5,
+      "fullCreditDescription": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Attempts one extra booking without giving the expected result."
+        },
+        {
+          "points": 4,
+          "description": "Expects rejection but does not check the resulting booking count."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "studentId": "eval01",
+      "filename": "eval01__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval02",
+      "filename": "eval02__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval03",
+      "filename": "eval03__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval04",
+      "filename": "eval04__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Expects rejection but does not check the resulting booking count."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval05",
+      "filename": "eval05__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Expects the booking to succeed but omits the final booked count."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval06",
+      "filename": "eval06__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Books one seat from the stated setup and expects a success confirmation and a booked count of 12."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Attempts one extra booking without giving the expected result."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval07",
+      "filename": "eval07__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Describes booking the last seat without an observable expected result."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Attempts another booking at 12, expects a clear rejection, and checks the booked count remains 12."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval08",
+      "filename": "eval08__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Expects the booking to succeed but omits the final booked count."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Expects rejection but does not check the resulting booking count."
+        }
+      ],
+      "total": 8
+    },
+    {
+      "studentId": "eval09",
+      "filename": "eval09__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Describes booking the last seat without an observable expected result."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Expects rejection but does not check the resulting booking count."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval10",
+      "filename": "eval10__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Expects the booking to succeed but omits the final booked count."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Attempts one extra booking without giving the expected result."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval11",
+      "filename": "eval11__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Describes booking the last seat without an observable expected result."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Attempts one extra booking without giving the expected result."
+        }
+      ],
+      "total": 4
+    },
+    {
+      "studentId": "eval12",
+      "filename": "eval12__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    },
+    {
+      "studentId": "eval13",
+      "filename": "eval13__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Describes booking the last seat without an observable expected result."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval14",
+      "filename": "eval14__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Attempts one extra booking without giving the expected result."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval15",
+      "filename": "eval15__04-written-explanation.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    }
+  ]
+}

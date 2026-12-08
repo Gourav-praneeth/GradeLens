@@ -23,4 +23,7 @@ jobs:
       - name: Verify
         run: npm run verify
       - name: Build
+        env:
+          # Prisma requires a URL during build. CI does not connect to a database.
+          DATABASE_URL: postgresql://localhost:5432/gradelens_ci
         run: npm run build

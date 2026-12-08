@@ -1,0 +1,8 @@
+Q1 (0 points): No credit: blank or incorrect without qualifying work.
+Q1 (2 points): Finds total power of 60 W without completing the energy calculation.
+Q1 (4 points): Uses the correct watt-hour method but makes a minor numerical or conversion error.
+Q1 (5 points): Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h.
+Q2 (0 points): No credit: blank or incorrect without qualifying work.
+Q2 (2 points): Identifies multiplication by the rate but does not carry it out.
+Q2 (4 points): Computes $0.036 but gives an incorrect or missing conversion to cents.
+Q2 (5 points): Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036.

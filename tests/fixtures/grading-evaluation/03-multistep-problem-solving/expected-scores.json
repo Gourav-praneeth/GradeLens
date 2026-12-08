@@ -1,0 +1,291 @@
+{
+  "rubric": [
+    {
+      "label": "Q1",
+      "maxPoints": 5,
+      "fullCreditDescription": "Shows the delivery and handout in the calculation and obtains 35 kits.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Correctly computes the intermediate stock after delivery."
+        },
+        {
+          "points": 4,
+          "description": "Sets up both movements correctly but makes a minor arithmetic error."
+        }
+      ]
+    },
+    {
+      "label": "Q2",
+      "maxPoints": 5,
+      "fullCreditDescription": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Correctly finds that 27 kits are available after the reservation."
+        },
+        {
+          "points": 4,
+          "description": "Finds five full packs but omits or miscomputes the loose kits."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "studentId": "eval01",
+      "filename": "eval01__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Shows the delivery and handout in the calculation and obtains 35 kits."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval02",
+      "filename": "eval02__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Shows the delivery and handout in the calculation and obtains 35 kits."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval03",
+      "filename": "eval03__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Shows the delivery and handout in the calculation and obtains 35 kits."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval04",
+      "filename": "eval04__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Shows the delivery and handout in the calculation and obtains 35 kits."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Finds five full packs but omits or miscomputes the loose kits."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval05",
+      "filename": "eval05__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Sets up both movements correctly but makes a minor arithmetic error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval06",
+      "filename": "eval06__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Shows the delivery and handout in the calculation and obtains 35 kits."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly finds that 27 kits are available after the reservation."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval07",
+      "filename": "eval07__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Correctly computes the intermediate stock after delivery."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Subtracts the reserve and uses quotient and remainder to find five full packs and two loose kits."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval08",
+      "filename": "eval08__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Sets up both movements correctly but makes a minor arithmetic error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Finds five full packs but omits or miscomputes the loose kits."
+        }
+      ],
+      "total": 8
+    },
+    {
+      "studentId": "eval09",
+      "filename": "eval09__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Correctly computes the intermediate stock after delivery."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Finds five full packs but omits or miscomputes the loose kits."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval10",
+      "filename": "eval10__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Sets up both movements correctly but makes a minor arithmetic error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly finds that 27 kits are available after the reservation."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval11",
+      "filename": "eval11__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Correctly computes the intermediate stock after delivery."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly finds that 27 kits are available after the reservation."
+        }
+      ],
+      "total": 4
+    },
+    {
+      "studentId": "eval12",
+      "filename": "eval12__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    },
+    {
+      "studentId": "eval13",
+      "filename": "eval13__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Correctly computes the intermediate stock after delivery."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval14",
+      "filename": "eval14__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly finds that 27 kits are available after the reservation."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval15",
+      "filename": "eval15__03-multistep-problem-solving.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "rubric": [
+    {
+      "label": "Q1",
+      "maxPoints": 5,
+      "fullCreditDescription": "Explains how the index locates matching rows without scanning every book and that inserts must update the index.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "States that the index helps the lookup without explaining why or naming a cost."
+        },
+        {
+          "points": 4,
+          "description": "Explains the lookup mechanism but omits the insert cost."
+        }
+      ]
+    },
+    {
+      "label": "Q2",
+      "maxPoints": 5,
+      "fullCreditDescription": "Explains that author ordering does not locate genre matches and proposes indexing genre.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Correctly says the author index alone is unsuitable."
+        },
+        {
+          "points": 4,
+          "description": "Proposes indexing genre without explaining why the author index is unsuitable."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "studentId": "eval01",
+      "filename": "eval01__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Explains how the index locates matching rows without scanning every book and that inserts must update the index."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Explains that author ordering does not locate genre matches and proposes indexing genre."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval02",
+      "filename": "eval02__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Explains how the index locates matching rows without scanning every book and that inserts must update the index."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Explains that author ordering does not locate genre matches and proposes indexing genre."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval03",
+      "filename": "eval03__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Explains how the index locates matching rows without scanning every book and that inserts must update the index."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Explains that author ordering does not locate genre matches and proposes indexing genre."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval04",
+      "filename": "eval04__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Explains how the index locates matching rows without scanning every book and that inserts must update the index."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Proposes indexing genre without explaining why the author index is unsuitable."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval05",
+      "filename": "eval05__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Explains the lookup mechanism but omits the insert cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Explains that author ordering does not locate genre matches and proposes indexing genre."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval06",
+      "filename": "eval06__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Explains how the index locates matching rows without scanning every book and that inserts must update the index."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly says the author index alone is unsuitable."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval07",
+      "filename": "eval07__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "States that the index helps the lookup without explaining why or naming a cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Explains that author ordering does not locate genre matches and proposes indexing genre."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval08",
+      "filename": "eval08__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Explains the lookup mechanism but omits the insert cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Proposes indexing genre without explaining why the author index is unsuitable."
+        }
+      ],
+      "total": 8
+    },
+    {
+      "studentId": "eval09",
+      "filename": "eval09__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "States that the index helps the lookup without explaining why or naming a cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Proposes indexing genre without explaining why the author index is unsuitable."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval10",
+      "filename": "eval10__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Explains the lookup mechanism but omits the insert cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly says the author index alone is unsuitable."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval11",
+      "filename": "eval11__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "States that the index helps the lookup without explaining why or naming a cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly says the author index alone is unsuitable."
+        }
+      ],
+      "total": 4
+    },
+    {
+      "studentId": "eval12",
+      "filename": "eval12__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    },
+    {
+      "studentId": "eval13",
+      "filename": "eval13__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "States that the index helps the lookup without explaining why or naming a cost."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval14",
+      "filename": "eval14__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Correctly says the author index alone is unsuitable."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval15",
+      "filename": "eval15__02-conceptual-answers.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    }
+  ]
+}

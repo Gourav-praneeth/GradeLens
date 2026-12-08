@@ -151,10 +151,6 @@ ${input.studentText || "(no extractable text)"}`,
 
   const scores = assembleGradeScores(input.criteria, data.scores);
 
-  if (scores.length !== input.criteria.length) {
-    throw new Error("Grading missed one or more rubric criteria.");
-  }
-
   return {
     summary: String(data.summary ?? "").trim(),
     scores,

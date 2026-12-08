@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assembleGradeScores, cleanRubricCriteria } from "@/lib/rubricDraft";
+import { assembleGradeScores, cleanRubricCriteria, verifyEvidenceQuote } from "@/lib/rubricDraft";
 
 describe("cleanRubricCriteria", () => {
   it("drops incomplete rows", () => {
@@ -19,17 +19,32 @@ describe("assembleGradeScores", () => {
     { id: "c2", maxPoints: 1.5 },
   ];
 
-  it("clamps scores to the criterion range", () => {
-    const scores = assembleGradeScores(criteria, [
-      { criterionId: "c1", pointsAwarded: 9, deductionReason: "too high", evidenceQuote: "x" },
-      { criterionId: "c2", pointsAwarded: -2, deductionReason: "too low", evidenceQuote: "" },
-    ]);
-    expect(scores.map((row) => row.pointsAwarded)).toEqual([0.5, 0]);
+  const first = { criterionId: "c1", pointsAwarded: 0.25, deductionReason: "Correct method." };
+  const second = { criterionId: "c2", pointsAwarded: 0, deductionReason: "Unanswered." };
+
+  it("preserves valid fractional and explicit zero scores in rubric order", () => {
+    expect(assembleGradeScores(criteria, [second, first]).map((row) => row.pointsAwarded)).toEqual([0.25, 0]);
   });
 
-  it("fills missing criteria with zero", () => {
-    const scores = assembleGradeScores(criteria, []);
-    expect(scores).toHaveLength(2);
-    expect(scores[0]?.deductionReason).toMatch(/No rationale/);
+  it.each([
+    [first],
+    [first, first],
+    [first, { ...second, criterionId: "other" }],
+    [{ ...first, pointsAwarded: 9 }, second],
+    [{ ...first, pointsAwarded: -1 }, second],
+    [{ ...first, pointsAwarded: "0" }, second],
+    [{ ...first, pointsAwarded: Infinity }, second],
+    [{ ...first, deductionReason: " " }, second],
+  ].map((rows) => ({ rows })))("rejects an invalid draft ($rows)", ({ rows }) => {
+    expect(() => assembleGradeScores(criteria, rows)).toThrow(/invalid grading draft/);
+  });
+});
+
+describe("verifyEvidenceQuote", () => {
+  it("matches normalized whitespace and rejects missing or fabricated quotes", () => {
+    const text = "Then the result is\n    42.";
+    expect(verifyEvidenceQuote(text, "the result is 42.")).toBe(true);
+    expect(verifyEvidenceQuote(text, "the result is 43.")).toBe(false);
+    expect(verifyEvidenceQuote(text, "")).toBe(false);
   });
 });

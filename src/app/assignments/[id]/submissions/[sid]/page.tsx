@@ -8,6 +8,7 @@ import { scanHelpText } from "@/lib/errors";
 import { formatPoints, formatScore } from "@/lib/format";
 import { requirePageAssignment, requirePageUser } from "@/lib/pageAuth";
 import { studentDisplayName } from "@/lib/roster";
+import { verifyEvidenceQuote } from "@/lib/rubricDraft";
 
 export const dynamic = "force-dynamic";
 
@@ -156,9 +157,14 @@ export default async function SubmissionPage({ params }: PageProps) {
                   </p>
                   <p className="mt-2 text-sm leading-6">{score.deductionReason}</p>
                   {score.evidenceQuote ? (
+                    <div>
+                      {!verifyEvidenceQuote(submission.extractedText, score.evidenceQuote) ? (
+                        <p className="mt-2 text-sm font-medium text-pen">Unverified quote · review against the student work</p>
+                      ) : null}
                     <blockquote className="mt-2 border-l-2 border-mark pl-3 font-read text-sm text-muted">
                       {score.evidenceQuote}
                     </blockquote>
+                    </div>
                   ) : null}
                   <ScoreOverride
                     assignmentId={id}

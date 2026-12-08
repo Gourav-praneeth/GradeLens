@@ -6,6 +6,7 @@ export async function runGrading(submissionId: string, userId: string) {
   const submission = await prisma.submission.findUnique({
     where: { id: submissionId },
     include: {
+      gradeResult: { select: { id: true } },
       assignment: {
         include: {
           rubric: {
@@ -88,7 +89,7 @@ export async function runGrading(submissionId: string, userId: string) {
   } catch (error) {
     await prisma.submission.update({
       where: { id: submissionId },
-      data: { status: "failed" },
+      data: { status: submission.gradeResult ? "graded" : "failed" },
     });
     throw error;
   }

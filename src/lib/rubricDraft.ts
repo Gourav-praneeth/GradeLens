@@ -21,23 +21,37 @@ export function assembleGradeScores(
   criteria: Array<{ id: string; maxPoints: number }>,
   scoresRaw: unknown,
 ): GradeDraftScore[] {
-  const rows = Array.isArray(scoresRaw) ? scoresRaw : [];
-  return criteria.map((criterion) => {
-    const match = rows.find((item) => {
-      if (!item || typeof item !== "object") return false;
-      return String((item as JsonObject).criterionId) === criterion.id;
-    }) as JsonObject | undefined;
+  const invalid = () => new Error("The model returned an invalid grading draft. No grades were changed. Try grading again.");
+  if (!Array.isArray(scoresRaw) || scoresRaw.length !== criteria.length) throw invalid();
 
-    const awarded = Number(match?.pointsAwarded);
-    const clamped = Number.isFinite(awarded)
-      ? Math.min(criterion.maxPoints, Math.max(0, awarded))
-      : 0;
+  const rows = new Map<string, JsonObject>();
+  for (const item of scoresRaw) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) throw invalid();
+    const row = item as JsonObject;
+    if (typeof row.criterionId !== "string" || rows.has(row.criterionId)) throw invalid();
+    rows.set(row.criterionId, row);
+  }
+
+  return criteria.map((criterion) => {
+    const match = rows.get(criterion.id);
+    const awarded = match?.pointsAwarded;
+    const reason = match?.deductionReason;
+    if (!match || typeof awarded !== "number" || !Number.isFinite(awarded)
+      || awarded < 0 || awarded > criterion.maxPoints || typeof reason !== "string" || !reason.trim()) {
+      throw invalid();
+    }
 
     return {
       criterionId: criterion.id,
-      pointsAwarded: clamped,
-      deductionReason: String(match?.deductionReason ?? "No rationale returned.").trim(),
-      evidenceQuote: String(match?.evidenceQuote ?? "").trim(),
+      pointsAwarded: awarded,
+      deductionReason: reason.trim(),
+      evidenceQuote: typeof match.evidenceQuote === "string" ? match.evidenceQuote.trim() : "",
     };
   });
+}
+
+export function verifyEvidenceQuote(studentText: string, quote: string): boolean {
+  const normalize = (value: string) => value.normalize("NFKC").replace(/\s+/g, " ").trim();
+  const normalized = normalize(quote);
+  return normalized.length > 0 && normalize(studentText).includes(normalized);
 }

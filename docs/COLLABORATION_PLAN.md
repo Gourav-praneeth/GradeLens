@@ -38,7 +38,7 @@ Keep this table synchronized with the GradeLens Roadmap Project whenever work st
 
 | Issue | Owner | Status | Dependencies | Branch or PR | Last updated |
 | --- | --- | --- | --- | --- | --- |
-| [#15 — Document the issue-to-PR collaboration workflow](https://github.com/Gourav-praneeth/GradeLens/issues/15) | Gourav | In Progress | None | `codex/gourav/15-team-workflow` | 2026-12-14 |
+| [#15 — Document the issue-to-PR collaboration workflow](https://github.com/Gourav-praneeth/GradeLens/issues/15) | Gourav | In Review | None | [PR #16](https://github.com/Gourav-praneeth/GradeLens/pull/16) | 2026-12-14 |
 
 ## GitHub workflow
 

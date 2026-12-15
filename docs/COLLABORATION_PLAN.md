@@ -32,13 +32,25 @@ Bulk grading runs in request-bound batches today. Durable jobs, complete rubric 
 | 3 | Surface review actions and finish grading regression and accessibility checks. | Finish the history panel, rate limits, upload checks, and privacy notes. | Dyuti merges the history panel before Gourav updates shared grading-detail UI. Run the instructor and TA workflows on the combined build. |
 | 4 | Lead the keyboard and responsive walkthrough, then fix grading and UX issues. | Lead the audit, authorization, and upload verification, then fix issues in those areas. | Run a fictional-data pilot together, resolve release blockers, and identify the release-candidate commit. |
 
+## Active work
+
+Keep this table synchronized with the GradeLens Roadmap Project whenever work starts, becomes blocked, enters review, or is merged. Use `Todo`, `In Progress`, `Blocked`, `In Review`, or `Done`; link the task branch while work is active and replace it with the PR when review begins.
+
+| Issue | Owner | Status | Dependencies | Branch or PR | Last updated |
+| --- | --- | --- | --- | --- | --- |
+| [#15 — Document the issue-to-PR collaboration workflow](https://github.com/Gourav-praneeth/GradeLens/issues/15) | Gourav | In Progress | None | `codex/gourav/15-team-workflow` | 2026-12-14 |
+
 ## GitHub workflow
 
 1. **Set up the repository.** Gourav confirms Dyuti has collaborator access and configures `main` protection for pull requests, one peer approval, and passing verification and build checks. Both push work to feature branches.
-2. **Assign the work.** Open one issue per deliverable or reviewable slice. Assign it to Gourav or Dyuti, add acceptance criteria, and link any issue it depends on.
-3. **Branch from current `main`.** Use a branch such as `codex/gourav/12-grade-validation` or `codex/dyuti/13-request-origin`. Work in separate checkouts with separate development databases and local uploads. Start from `.env.example` and keep credentials and student work out of Git.
-4. **Open a small pull request.** Link the issue, describe the behavior change, and include verification results. Add relevant tests and update `FEATURES.md` and user documentation for user-facing changes. Add migration instructions or screenshots when relevant.
-5. **Review and merge.** Sync with `main` before requesting review. Run `npm run verify` and `npm run build` on the updated branch. Dyuti approves Gourav’s PRs and Gourav approves Dyuti’s. Squash-merge once checks and review pass, then delete the merged branch. Follow the merge schedule for shared grading and Prisma files so `main` stays deployable after each PR.
+2. **Assign the work.** Every task starts with an issue containing its goal, acceptance criteria, and dependencies. Assign exactly one owner, add the issue to the GradeLens Roadmap Project, and record it in the active-work table as `Todo` before changing files.
+3. **Start assigned work.** The owner moves both tracking records to `In Progress` and branches from current `main`, using a name such as `codex/gourav/12-grade-validation` or `codex/dyuti/13-request-origin`. Work in separate checkouts with separate development databases and local uploads. Start from `.env.example` and keep credentials and student work out of Git.
+4. **Report blocked work.** Add `Blocked by #<issue>` to the task, move both tracking records to `Blocked`, and `@mention` the dependency owner with what must happen next. Resume `In Progress` only after the dependency is resolved.
+5. **Open a small pull request.** Link the issue with `Closes #<issue>`, describe the behavior change, and include verification results. Add relevant tests and update `FEATURES.md` and user documentation for user-facing changes. Add migration instructions or screenshots when relevant. Move both tracking records to `In Review` and add the PR link to the active-work table.
+6. **Request peer review.** Use GitHub’s reviewer request and explicitly `@mention` the reviewer on the PR. Dyuti reviews Gourav’s PRs and Gourav reviews Dyuti’s; authors do not approve their own work.
+7. **Review and merge.** Sync with `main` before requesting review. Run `npm run verify` and `npm run build` on the updated branch. Squash-merge once checks and review pass, then move both tracking records to `Done`, close the issue if necessary, record the merged PR, and delete the branch. Follow the merge schedule for shared grading and Prisma files so `main` stays deployable after each PR.
+
+If permissions or Project configuration prevent a required update, comment on the issue and notify the team instead of silently skipping the workflow step.
 
 ## Release candidate checklist
 

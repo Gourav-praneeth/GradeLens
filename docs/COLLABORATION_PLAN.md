@@ -5,7 +5,7 @@ Gourav and Dyuti will work in parallel for four weeks to prepare GradeLens for a
 ## What GradeLens already supports
 
 - **Accounts and access.** Email/password accounts, instructor and TA permissions, course invitations, and email verification and password reset when email delivery is configured. Personal grading-provider keys and Canvas tokens are encrypted at rest.
-- **Courses and rosters.** Course and staff management, student rosters, CSV imports, one-way Canvas roster sync, roster profiles, a gradebook, calendar, and analytics.
+- **Courses and rosters.** Course and staff management, student rosters, CSV imports, one-way Canvas roster sync, roster profiles, a gradebook, due-date sorting, and archived analytics.
 - **Assignments and rubrics.** Create assignments with questions and official solutions from pasted text or text-based PDFs. Generate rubrics from the solutions and edit criteria, points, and full-credit descriptions before grading.
 - **Submissions.** Upload PDF, TXT, or Markdown files or import submissions from Canvas. Match files to roster identities and manually resolve ambiguous or unmatched submissions.
 - **Grading and review.** Grade one submission or run bounded bulk batches. Inspect per-criterion points, deduction explanations, evidence quotes, and class-wide consistency. Instructors can override scores with a reason.
@@ -38,6 +38,8 @@ Keep this table synchronized with the GradeLens Roadmap Project whenever work st
 
 | Issue | Owner | Status | Dependencies | Branch or PR | Last updated |
 | --- | --- | --- | --- | --- | --- |
+| [#5 — Responsive grading workspace](https://github.com/Gourav-praneeth/GradeLens/issues/5) | Gourav | In Review | Coordinate with #2 and #10 | [PR #17](https://github.com/Gourav-praneeth/GradeLens/pull/17) | 2026-12-17 |
+| [#7 — Simplify course views and remove placeholders](https://github.com/Gourav-praneeth/GradeLens/issues/7) | Gourav | In Review | #5 | [PR #17](https://github.com/Gourav-praneeth/GradeLens/pull/17) | 2026-12-17 |
 | [#15 — Document the issue-to-PR collaboration workflow](https://github.com/Gourav-praneeth/GradeLens/issues/15) | Gourav | In Review | None | [PR #16](https://github.com/Gourav-praneeth/GradeLens/pull/16) | 2026-12-14 |
 
 ## GitHub workflow

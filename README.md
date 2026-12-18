@@ -176,7 +176,7 @@ Student work may contain educational records and is transmitted to the model pro
 - Inspect exported identifiers and scores before importing them into an LMS.
 - Keep the deployment invite-only until its operational controls have been reviewed.
 
-Scanned and handwritten submissions are not reliably supported yet. A PDF must contain selectable text to be graded.
+Handwritten and scanned submissions score 0. GradeLens grades typed work only. It flags PDFs with no selectable text, full-page scans or photos, and stylus handwriting, and scores them 0 without sending them to the model. A grader can clear a wrong flag and grade the paper normally.
 
 ## Documentation
 

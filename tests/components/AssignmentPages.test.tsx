@@ -91,6 +91,24 @@ describe("Grading workflow", () => {
     expect(html).toContain("1 unmatched · 1 without text · 1 failed");
   });
 
+  it("shows handwritten papers as ready to score 0 and then as scored 0", async () => {
+    const flagged = { handwrittenReason: "The PDF has no selectable text.", handwrittenClearedAt: null };
+    findAssignment.mockResolvedValueOnce({ ...assignment, submissions: [
+      { ...paper, id: "two", studentLabel: "Pending", extractedText: "", ...flagged },
+      {
+        ...paper, id: "three", studentLabel: "Zeroed", extractedText: "", status: "handwritten", ...flagged,
+        gradeResult: { totalAwarded: 0, totalPossible: 5 },
+      },
+      { ...paper, id: "four", studentLabel: "Cleared", ...flagged, handwrittenClearedAt: new Date() },
+    ] });
+    const html = renderToStaticMarkup(await Submissions({ params }));
+    expect(html).toContain("2 ready to grade");
+    expect(html).toContain("Handwritten — scored 0");
+    expect(html).toMatch(/Pending.*Handwritten</);
+    expect(html).toContain("2 handwritten");
+    expect(html).not.toContain("without text");
+  });
+
   it("exposes the first upload and disables grading on an empty assignment", async () => {
     findAssignment.mockResolvedValueOnce({ ...assignment, submissions: [] });
     const html = renderToStaticMarkup(await Submissions({ params }));

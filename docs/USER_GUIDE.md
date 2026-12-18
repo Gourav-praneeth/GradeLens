@@ -162,7 +162,7 @@ Canvas-managed enrollments can be added, updated, or marked inactive. Manual and
 4. Add official solutions the same way.
 5. Select **Create assignment**.
 
-Files must be no larger than 10 MB. PDFs must contain selectable text. Image-only scans and handwriting are not supported yet and may produce an extraction warning.
+Files must be no larger than 10 MB. Question and solution PDFs must contain selectable text. Image-only scans produce an extraction warning.
 
 Use matching question labels in questions and solutions, such as `Q1(a)`, `Q1(b)`, and `Q2`.
 
@@ -181,7 +181,7 @@ Expand **Questions and official solutions** to check the source material. Genera
 
 Open **Submissions** within an assignment. Expand **Upload files** to add more papers or **Import from Canvas** for a connected course. The upload form opens automatically for an empty assignment.
 
-Search by student or filename. Choose **Needs attention** for unmatched files, unreadable work and failed attempts. **Ready to grade** includes eligible retries. **Graded** shows papers with saved scores. Filters only affect the displayed list. **Grade ungraded** processes all eligible submissions, including ones hidden by filters.
+Search by student or filename. Choose **Needs attention** for unmatched files, unreadable work, handwritten papers and failed attempts. **Ready to grade** includes eligible retries. **Graded** shows papers with saved scores. Filters only affect the displayed list. **Grade ungraded** processes all eligible submissions, including ones hidden by filters.
 
 ### Upload one submission
 
@@ -246,6 +246,18 @@ Select **Grade ungraded** to process submissions without a saved grade. Unresolv
 
 Long grading runs can still be interrupted by free-host cold starts or restarts. Keep the grading page open and confirm completion before relying on the class totals.
 
+### Handwritten and scanned submissions
+
+GradeLens grades typed work only. When a submission is uploaded or imported, it is flagged as handwritten if the PDF:
+
+- has no selectable text;
+- is mostly full-page scans or photos with little readable text, or with garbled text from a scanner's automatic text layer; or
+- is mostly handwriting drawn with a stylus, including notes apps that add recognized text.
+
+Flagged papers show **Handwritten** in the list. Grading them, alone or through **Grade ungraded**, scores every criterion 0 without sending the paper to the model. The status changes to **Handwritten — scored 0** and the feedback explains why.
+
+Detection can be wrong, especially for very short or math-heavy typed work. Open the paper and select **Not handwritten — grade normally** to clear the flag. Any automatic 0 is removed and the paper is graded like any other. The paper records who cleared the flag and when. A PDF with no selectable text cannot be graded as typed work. Use a score override instead.
+
 ### Override a score
 
 An instructor or TA can override a criterion score. Enter the corrected score and a required note explaining the change. Review the total after every override.
@@ -304,7 +316,7 @@ Use fictional data only:
 
 - Maximum uploaded file size is 10 MB.
 - Supported grading inputs are text-based PDF, TXT, and Markdown.
-- Scanned and handwritten work is not reliably supported.
+- Handwritten and scanned work scores 0. Detection is heuristic, so review flagged papers before exporting.
 - AI grading can be wrong, inconsistent, or influenced by text inside submissions.
 - GradeLens asks the model to recompute answers, accept equivalent algebra, and account for flattened exponents, but these instructions do not guarantee a correct grade.
 - Keep a human reviewer in the loop before grades become official.
@@ -328,7 +340,7 @@ Open **Account**, select a supported provider, and save a valid personal API key
 
 ### A PDF has no usable text
 
-Open the PDF and confirm its text can be selected and copied. Export the source document as a text-based PDF or paste the text into GradeLens. OCR for scans and handwriting is not yet implemented.
+Open the PDF and confirm its text can be selected and copied. For questions or solutions, export the source document as a text-based PDF or paste the text into GradeLens. Student submissions without selectable text are treated as handwritten and score 0. See [Handwritten and scanned submissions](#handwritten-and-scanned-submissions).
 
 ### A submission matched the wrong student
 

@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AssignmentNav } from "@/components/AssignmentNav";
 import { ScoreOverride } from "@/components/ScoreOverride";
-import { GradeOneButton } from "@/components/SubmissionPanel";
+import { ClearHandwritingButton, GradeOneButton } from "@/components/SubmissionPanel";
 import { prisma } from "@/lib/db";
 import { scanHelpText } from "@/lib/errors";
 import { formatPoints, formatScore } from "@/lib/format";
+import { isHandwritingFlagged } from "@/lib/handwriting";
 import { requirePageAssignment, requirePageUser } from "@/lib/pageAuth";
 import { studentDisplayName } from "@/lib/roster";
 import { verifyEvidenceQuote } from "@/lib/rubricDraft";
@@ -22,6 +23,7 @@ export default async function SubmissionPage({ params }: PageProps) {
     where: { id: sid, assignmentId: id },
     include: {
       student: true,
+      handwrittenClearedBy: { select: { name: true } },
       assignment: {
         include: {
           rubric: { include: { criteria: { orderBy: { sortOrder: "asc" } } } },
@@ -45,7 +47,8 @@ export default async function SubmissionPage({ params }: PageProps) {
       )
     : [];
   const hasText = Boolean(submission.extractedText.trim());
-  const canGrade = Boolean(submission.assignment.rubric) && hasText;
+  const handwritten = isHandwritingFlagged(submission);
+  const canGrade = Boolean(submission.assignment.rubric) && (hasText || handwritten);
   const siblings = await prisma.submission.findMany({
     where: { assignmentId: id },
     orderBy: { createdAt: "asc" },
@@ -73,7 +76,13 @@ export default async function SubmissionPage({ params }: PageProps) {
         {submission.gradeResult ? (
           <p className="score-pill">
             {formatScore(submission.gradeResult.totalAwarded, submission.gradeResult.totalPossible)}
-            <small>{scores.some((score) => score.overrideNote) ? "Override" : "Graded"}</small>
+            <small>
+              {scores.some((score) => score.overrideNote)
+                ? "Override"
+                : submission.status === "handwritten"
+                  ? "Handwritten"
+                  : "Graded"}
+            </small>
           </p>
         ) : null}
       </div>
@@ -90,7 +99,24 @@ export default async function SubmissionPage({ params }: PageProps) {
 
       <section className="card flex flex-wrap items-center gap-4 p-5 text-sm leading-6">
         <div className="min-w-0 flex-1 basis-80">
-          {submission.status === "failed" ? (
+          {handwritten ? (
+            <div className="space-y-1">
+              <p className="font-semibold text-pen">
+                {submission.status === "handwritten" ? "Handwritten — scored 0" : "Flagged as handwritten"}
+              </p>
+              <p>
+                {submission.handwrittenReason}{" "}
+                {submission.status === "handwritten"
+                  ? "It was scored 0 without being sent to the model."
+                  : "Grading will score it 0 without sending it to the model."}
+              </p>
+              {hasText ? (
+                <p className="text-muted">
+                  Detection can be wrong for short or math-heavy typed work. If this is typed, clear the flag and grade it normally.
+                </p>
+              ) : null}
+            </div>
+          ) : submission.status === "failed" ? (
             <p className="text-pen">
               Grading failed. The model may be unavailable.{" "}
               <Link href="/account#grading-key" className="underline">
@@ -109,8 +135,17 @@ export default async function SubmissionPage({ params }: PageProps) {
           ) : (
             <p className="text-pen">{scanHelpText(submission.extractWarning)}</p>
           )}
+          {submission.handwrittenReason && submission.handwrittenClearedAt ? (
+            <p className="mt-1 text-muted">
+              Handwriting flag cleared by {submission.handwrittenClearedBy?.name ?? "a grader"} on{" "}
+              {submission.handwrittenClearedAt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}.
+            </p>
+          ) : null}
         </div>
-        <div>
+        <div className="flex flex-wrap items-start gap-3">
+          {handwritten && hasText ? (
+            <ClearHandwritingButton assignmentId={id} submissionId={sid} />
+          ) : null}
           <GradeOneButton
             assignmentId={id}
             submissionId={sid}

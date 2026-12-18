@@ -15,7 +15,7 @@ You need a running local server and at least one LLM key. See the project [READM
 **Limits to keep in mind**
 
 - Files must be PDF or `.txt` / `.md`, max 10 MB.
-- Only selectable text is graded. Image scans of handwriting are not supported yet.
+- Only typed work is graded. Handwritten and scanned submissions score 0 unless a grader clears the flag.
 - Rubric generation and grading call the LLM and can take 10–60 seconds.
 
 ---
@@ -266,18 +266,20 @@ This requires a connected Canvas account and a synced Canvas course roster.
 - Canvas users absent from the active roster enter **Needs match**.
 - Existing local submissions for the same student are not overwritten.
 
-### Scan / empty PDF
+### Handwritten or scanned PDF
 
-Upload a PDF that is only a photograph of a page (no selectable text).
+Upload `tests/seed/assignment1/Solutions/png2pdf__3__score0.pdf` (photographed pages) and `Homework1_CSE_230_score0_1.pdf` (stylus handwriting).
 
 **Checks**
 
-- Banner: files have no selectable text and cannot be graded.
-- Row status **No text**.
-- **Grade ungraded** stays disabled for those files.
-- Opening the paper shows the scan help text. **Grade this submission** is disabled.
+- Banner: each file looks handwritten or scanned and will be scored 0.
+- Row status **Handwritten**, counted under **Needs attention**.
+- **Grade ungraded** includes them. Afterward, the row shows **Handwritten — scored 0** with a `0 / total` score, and no model call is made (this works without an API key).
+- The paper explains why it was flagged. Each criterion shows 0 with a handwriting note.
+- On `Homework1`, select **Not handwritten — grade normally**. The 0 disappears, the paper returns to **Ready to grade**, and the page shows who cleared the flag.
+- `png2pdf` has no selectable text, so the clear button is not shown. Use a score override for manual grading.
 
-Replace with a `.txt` or a text-based PDF when you want that student graded.
+Short typed answers (for example `Assignment_1_score0_1.pdf`) must not be flagged.
 
 ---
 
@@ -301,7 +303,7 @@ Alex’s sample is a complete correct write-up, so most criteria should be full 
 
 ### Whole stack
 
-On **Submissions**, click **Grade ungraded**. It scores every remaining paper that has text (not scans, not already graded).
+On **Submissions**, click **Grade ungraded**. It scores every remaining paper that has text and scores flagged handwritten papers 0. Papers that are already graded are skipped.
 
 **Checks**
 
@@ -419,6 +421,6 @@ These cover parsing, CSV shapes, roster filename matching, override rules, cours
 
 See [FEATURES.md](../FEATURES.md) **Later** and **Ideas**. In particular:
 
-- Photo / scan / handwriting OCR is not implemented. Scan PDFs should warn, not grade.
+- Photo / scan / handwriting OCR is not implemented. Handwritten and scanned PDFs score 0 by design.
 - There is no student-facing release or regrade-request UI.
 - Production hosting and cloud file storage are not set up; this is a local app.

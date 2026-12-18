@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guardAssignment } from "@/lib/access";
 import { prisma } from "@/lib/db";
 import { extractDocument } from "@/lib/extract";
+import { handwritingUploadWarning } from "@/lib/handwriting";
 import { deleteUploads, labelFromFilename, saveUpload } from "@/lib/files";
 import { jsonError } from "@/lib/http";
 import { matchSubmissionToRoster } from "@/lib/roster";
@@ -118,6 +119,7 @@ export async function POST(request: Request, context: RouteContext) {
             storedPath,
             extractedText: extracted.text,
             extractWarning: extracted.warning,
+            handwrittenReason: extracted.handwriting.reason,
             source: "upload",
             matchStatus,
             matchMethod: match.status === "unmatched" ? null : match.method,
@@ -137,7 +139,9 @@ export async function POST(request: Request, context: RouteContext) {
       } else {
         unmatched += 1;
       }
-      if (extracted.warning) {
+      if (extracted.handwriting.flagged) {
+        warnings.push(`${file.name}: ${handwritingUploadWarning}`);
+      } else if (extracted.warning) {
         warnings.push(`${file.name}: ${extracted.warning}`);
       }
     }

@@ -50,10 +50,11 @@ Living list of what is built and what should come next. Update this file wheneve
 - Complete in-app field guide explains every account, course, roster, assignment, rubric, grading, feedback, and export control
 - Maintained user guide documents instructor and grader onboarding, invite behavior, and every shipped workflow
 - Single Account entry keeps user settings distinct from Course settings, and Help works both signed in and signed out
+- Handwritten and scanned submissions are detected on upload, scored 0 without a model call, and marked **Handwritten — scored 0**; graders can clear a wrong flag and grade normally
 
 ## Later
 
-- Photo and scan upload with handwriting OCR
+- Grading handwritten and scanned work through OCR (today it is scored 0)
 
 ## Ideas
 

@@ -10,6 +10,14 @@ export const maxDuration = 120;
 
 type RouteContext = { params: Promise<{ id: string }> };
 
+// Typed work with text, plus flagged handwriting, which is scored 0 without the model.
+const gradeable = {
+  OR: [
+    { extractedText: { not: "" } },
+    { handwrittenReason: { not: null }, handwrittenClearedAt: null },
+  ],
+};
+
 function boundedSetting(value: string | undefined, fallback: number, maximum: number): number {
   const parsed = Number(value);
   return Number.isInteger(parsed) && parsed > 0 ? Math.min(parsed, maximum) : fallback;
@@ -60,7 +68,7 @@ export async function POST(_request: Request, context: RouteContext) {
       studentId: { not: null },
       matchStatus: "matched",
       status: { in: ["uploaded", "failed"] },
-      extractedText: { not: "" },
+      ...gradeable,
     },
     orderBy: { createdAt: "asc" },
     take: boundedSetting(process.env.GRADING_BATCH_SIZE, 4, 10),
@@ -96,7 +104,7 @@ export async function POST(_request: Request, context: RouteContext) {
       studentId: { not: null },
       matchStatus: "matched",
       status: { in: ["uploaded", "failed"] },
-      extractedText: { not: "" },
+      ...gradeable,
     },
   });
   return NextResponse.json({ graded, errors, unresolved, remaining });

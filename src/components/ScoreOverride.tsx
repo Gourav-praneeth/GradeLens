@@ -53,15 +53,19 @@ export function ScoreOverride({
   }
 
   return (
-    <div className="mt-3 space-y-2 border-t border-line pt-3">
+    <details className="mt-3 border-t border-line pt-3" open={overrideNote ? true : undefined}>
+      <summary className="cursor-pointer text-sm font-medium">
+        {overrideNote ? "Instructor override in effect" : "Override this score"}
+      </summary>
+      <div className="mt-3 space-y-2">
       <label>
         <span className="field-label">Override points</span>
         <input
-          className="field font-mono"
+          className="field tabular-nums"
           type="number"
           min={0}
           max={maxPoints}
-          step={0.5}
+          step="any"
           value={points}
           onChange={(event) => setPoints(event.target.value)}
         />
@@ -86,6 +90,7 @@ export function ScoreOverride({
       ) : (
         <p className="text-xs text-muted">Model score {formatPoints(modelPointsAwarded)}</p>
       )}
-    </div>
+      </div>
+    </details>
   );
 }

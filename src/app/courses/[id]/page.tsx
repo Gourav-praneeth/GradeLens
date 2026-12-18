@@ -17,97 +17,101 @@ export default async function CourseOverviewPage({ params }: PageProps) {
 
   const course = await prisma.course.findUnique({
     where: { id },
-    include: {
-      students: true,
+    select: {
+      id: true, name: true, code: true, semester: true, description: true,
+      _count: { select: { students: true } },
       assignments: {
-        include: {
-          rubric: true,
-          submissions: { include: { gradeResult: true } },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          title: true,
+          submissions: {
+            select: { studentId: true, matchStatus: true, status: true, gradeResult: { select: { id: true } } },
+          },
         },
       },
     },
   });
   if (!course) notFound();
 
-  const pending = course.assignments.reduce(
-    (sum, assignment) => sum + assignment.submissions.filter((item) => !item.gradeResult && item.extractedText.trim()).length,
-    0,
-  );
-  const submissions = course.assignments.reduce((sum, assignment) => sum + assignment.submissions.length, 0);
-  const graded = course.assignments.reduce(
-    (sum, assignment) => sum + assignment.submissions.filter((item) => item.gradeResult).length,
-    0,
-  );
-  const rate = submissions === 0 ? null : Math.round((graded / submissions) * 100);
-  const recent = [...course.assignments]
-    .flatMap((assignment) =>
-      assignment.submissions.map((submission) => ({
-        at: submission.createdAt,
-        text: `${submission.studentLabel} submitted ${assignment.title}`,
-      })),
-    )
-    .sort((a, b) => b.at.getTime() - a.at.getTime())
-    .slice(0, 6);
+  const progress = course.assignments.map(({ id, title, submissions }) => {
+    const unmatched = submissions.filter((row) => row.matchStatus !== "matched" || !row.studentId).length;
+    const failed = submissions.filter((row) => row.status === "failed").length;
+    const graded = submissions.filter((row) => row.gradeResult).length;
+    const issues = [
+      unmatched ? `${unmatched} unmatched` : "",
+      failed ? `${failed} failed` : "",
+    ].filter(Boolean).join(" · ");
+    return { id, title, graded, total: submissions.length, issues };
+  });
+  const flagged = progress.filter((item) => item.issues);
+  const groups = [
+    { label: "Needs attention", items: flagged },
+    { label: flagged.length ? "Other assignments" : "Assignments", items: progress.filter((item) => !item.issues) },
+  ];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-sm text-muted">{course.code || "Course"}</p>
-        <h1 className="mt-1 font-read text-3xl font-semibold tracking-tight">{course.name}</h1>
-        <p className="mt-1 text-sm text-muted">{course.semester || "Semester not set"} · {course.description || "No description yet."}</p>
+    <main className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <h1 className="font-read text-2xl font-semibold tracking-tight sm:text-3xl">{course.name}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+            {(course.code || course.semester) && <span>{[course.code, course.semester].filter(Boolean).join(" · ")}</span>}
+            <Link href={`/courses/${id}/roster`} className="underline underline-offset-4">
+              {course._count.students} {course._count.students === 1 ? "student" : "students"}
+            </Link>
+            <Link href={`/courses/${id}/staff`} className="underline underline-offset-4">Teaching staff</Link>
+          </div>
+          {course.description && <p className="mt-3 max-w-prose text-sm text-muted">{course.description}</p>}
+        </div>
+        <Link href={`/assignments/new?courseId=${id}`} className="btn btn-primary">Create assignment</Link>
       </div>
 
-      <div className="stat-grid">
-        <article className="card px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Students</p>
-          <p className="mt-1 font-mono text-2xl tabular-nums text-mark">{course.students.length}</p>
-        </article>
-        <article className="card px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Assignments to grade</p>
-          <p className="mt-1 font-mono text-2xl tabular-nums text-mark">{pending}</p>
-        </article>
-        <article className="card px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Active assignments</p>
-          <p className="mt-1 font-mono text-2xl tabular-nums text-mark">{course.assignments.length}</p>
-        </article>
-        <article className="card px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Graded rate</p>
-          <p className="mt-1 font-mono text-2xl tabular-nums text-mark">{rate == null ? "—" : `${rate}%`}</p>
-        </article>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <section className="card px-5 py-5">
-          <h2 className="text-sm font-semibold">Recent activity</h2>
-          {recent.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">No submissions yet.</p>
-          ) : (
-            <ul className="mt-3 space-y-2 text-sm">
-              {recent.map((item) => (
-                <li key={`${item.at.toISOString()}-${item.text}`}>{item.text}</li>
+      <section className="card px-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-4">
+          <h2 className="text-lg font-semibold">Grading progress</h2>
+          <Link href={`/courses/${id}/assignments`} className="text-sm font-medium underline underline-offset-4">
+            All assignments ({progress.length})
+          </Link>
+        </div>
+        {!progress.length && (
+          <p className="border-t border-line py-6 text-sm text-muted">Create your first assignment to set up a rubric and collect submissions.</p>
+        )}
+        {groups.map(({ label, items }) => items.length > 0 && (
+          <div key={label}>
+            <h3 className="border-t border-line py-3 text-sm font-semibold">
+              {label} <span className="ml-1 font-normal text-muted">{items.length}</span>
+            </h3>
+            <ul className="divide-y divide-line">
+              {items.map(({ id, title, total, graded, issues }) => (
+                <li key={id} className="grading-row">
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                    <Link href={`/assignments/${id}`} className="font-medium hover:underline">{title}</Link>
+                    {issues && <p className="mt-1 text-sm text-pen">{issues}</p>}
+                  </div>
+                  <div className="text-sm tabular-nums text-muted">
+                    {total ? (
+                      <>
+                        {graded} of {total} graded
+                        <div aria-hidden="true" className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-canvas">
+                          <div className="h-full bg-mark" style={{ width: `${100 * graded / total}%` }} />
+                        </div>
+                      </>
+                    ) : "No submissions"}
+                  </div>
+                  <Link
+                    href={`/assignments/${id}/submissions${issues ? "#submissions-list" : ""}`}
+                    className="btn btn-ghost"
+                  >
+                    {issues ? "Resolve" : total ? "Submissions" : "Upload"}
+                    <span className="sr-only"> for {title}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
-          )}
-        </section>
-        <section className="card px-5 py-5">
-          <h2 className="text-sm font-semibold">Quick actions</h2>
-          <div className="mt-4 flex flex-col gap-2">
-            <Link href={`/assignments/new?courseId=${course.id}`} className="btn btn-primary">
-              Create assignment
-            </Link>
-            <Link href={`/courses/${course.id}/roster`} className="btn btn-ghost">
-              View roster
-            </Link>
-            <Link href={`/courses/${course.id}/assignments`} className="btn btn-ghost">
-              Review submissions
-            </Link>
-            <Link href={`/courses/${course.id}/staff`} className="btn btn-ghost">
-              Add teaching staff
-            </Link>
-            <p className="text-xs text-muted">Announcements will arrive in a later release.</p>
           </div>
-        </section>
-      </div>
-    </div>
+        ))}
+      </section>
+    </main>
   );
 }

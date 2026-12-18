@@ -64,7 +64,7 @@ Keep `ALLOW_SIGNUP` unset or `false` on a public deployment. Setting `ALLOW_SIGN
 
 ## 2. Account settings
 
-Open **Account** from the application navigation.
+Open the avatar menu in the top right and select **Account**. This menu also contains Feedback, Sign out and the site administrator’s Inbox.
 
 ### Grading provider key
 
@@ -104,7 +104,13 @@ Use **Forgot password?** on the sign-in page. Reset email requires `RESEND_API_K
 5. Choose the semester and course color.
 6. Save the course.
 
-The creator becomes the course instructor. Course navigation includes the overview, assignments, grades, roster, analytics, calendar, staff, and settings areas.
+The creator becomes the course instructor. On the dashboard, active courses appear above archived courses. Search by course name, code, or semester and select **Clear search** to return to all courses. Select a course title for its overview, the student count for its roster, or the assignment count for its assignments.
+
+### Check grading progress
+
+The overview lists assignments with unmatched submissions or failed grading attempts first. Select **Resolve** to open the submission list. One submission can have both issues. The progress bar counts saved grades out of submissions received, so it does not tell you how many students still need to submit.
+
+Select an assignment title to edit its rubric, **Upload** to add the first submissions, or **Submissions** to continue grading. **All assignments** includes due dates, averages, and assignment status. Select **Due date** to sort earliest first with undated assignments last. Old calendar links open this view. **Newest first** restores creation order. Analytics remains under **Course settings → Archived views**.
 
 ### Course settings
 
@@ -169,11 +175,13 @@ Use matching question labels in questions and solutions, such as `Q1(a)`, `Q1(b)
 5. Confirm that the total equals the assignment's intended points.
 6. Select **Save rubric**.
 
-Grading is unavailable until the rubric is saved. Changing and saving a rubric after grading clears existing grades so submissions can be graded against the updated criteria.
+Expand **Questions and official solutions** to check the source material. Generating a rubric saves it immediately. Use **Save rubric** for manual edits. **Saving or regenerating clears existing grades and overrides.** If the page shows saved grades, you will be asked to confirm. Cancel to preserve them.
 
 ## 6. Submissions
 
-Open **Submissions** within an assignment.
+Open **Submissions** within an assignment. Expand **Upload files** to add more papers or **Import from Canvas** for a connected course. The upload form opens automatically for an empty assignment.
+
+Search by student or filename. Choose **Needs attention** for unmatched files, unreadable work and failed attempts. **Ready to grade** includes eligible retries. **Graded** shows papers with saved scores. Filters only affect the displayed list. **Grade ungraded** processes all eligible submissions, including ones hidden by filters.
 
 ### Upload one submission
 
@@ -198,6 +206,8 @@ alice01__assignment-1.pdf
 GradeLens prioritizes SIS Login ID and also supports exact Canvas ID, student ID, email, manifest, and unique-name matching. A unique roster name may appear at the start of a filename followed by an assignment suffix, such as `DiegoKury_Assignment1.pdf` or `Julio_Rios_Razo_assignment1.pdf`. Ambiguous or unmatched files remain in **Needs match** instead of being assigned silently.
 
 ### Submission manifest
+
+Open **Upload files → Use a matching manifest** to attach the CSV.
 
 For arbitrary filenames, attach a CSV manifest such as:
 
@@ -224,7 +234,7 @@ Supported attachments are mapped using the exact Canvas user identity. Importing
 ### Grade one submission
 
 1. Open the submission.
-2. Select **Grade submission** or **Regrade**.
+2. Select **Grade this submission** or **Grade again**.
 3. Wait for the configured model provider.
 4. Review the total score, each criterion score, explanation, and quoted evidence.
 
@@ -248,11 +258,11 @@ Open **Review** to compare deductions across the class. Repeated, similarly word
 
 ### Gradebook and analytics
 
-Course pages provide roster profiles, gradebook views, score distribution, calendar, and analytics. Treat these as instructor review tools rather than a student-facing release system.
+Select a student in a deduction group to jump to that criterion and inspect the supporting evidence. Use **Previous** and **Next** to move through submissions in upload order.
 
 ### Export grades
 
-GradeLens supports its roster CSV plus Canvas- and Gradescope-oriented exports. Before importing an export elsewhere:
+On Assignment, Submissions or Review, open **Export** and choose **GradeLens CSV**, **Canvas CSV** or **Gradescope CSV**. The download covers the assignment regardless of list filters. Before importing an export elsewhere:
 
 1. Confirm the assignment points and rubric total.
 2. Resolve unmatched submissions.

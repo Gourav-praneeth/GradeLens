@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AssignmentNav } from "@/components/AssignmentNav";
-import { ExportLinks } from "@/components/ExportLinks";
+import { AssignmentHeader } from "@/components/AssignmentHeader";
 import { clusterDeductions, scoreDistribution } from "@/lib/consistency";
 import { prisma } from "@/lib/db";
 import { formatPoints, formatScore } from "@/lib/format";
@@ -20,7 +19,6 @@ export default async function ReviewPage({ params }: PageProps) {
   const assignment = await prisma.assignment.findUnique({
     where: { id },
     include: {
-      rubric: { include: { criteria: { orderBy: { sortOrder: "asc" } } } },
       submissions: {
         orderBy: { createdAt: "asc" },
         include: {
@@ -58,96 +56,86 @@ export default async function ReviewPage({ params }: PageProps) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <AssignmentHeader assignment={assignment} current="review" />
+
+      <section className="card grid items-center gap-6 p-5 md:grid-cols-2">
         <div>
-          <Link href={`/assignments/${assignment.id}`} className="text-sm text-muted hover:text-ink hover:underline">
-            {assignment.title}
-          </Link>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight">Review</h1>
-          <p className="mt-1 text-sm text-muted">
-            Check that similar mistakes received the same deduction, then export for Canvas or Gradescope.
+          <h2 className="text-lg font-semibold">Grading review</h2>
+          <p className="mt-1 text-sm tabular-nums text-muted">{graded.length} of {assignment.submissions.length} graded</p>
+          {graded.length < 2 ? (
+            <p className="mt-3 text-sm">
+              <Link href={`/assignments/${id}/submissions`} className="underline">Grade at least two submissions</Link>
+              {" "}to compare deductions.
+            </p>
+          ) : (
+            <p className="mt-3 font-medium">
+              {inconsistent.length === 0 ? "No conflicting marks found in similar deductions"
+                : `${inconsistent.length} ${inconsistent.length === 1 ? "group has" : "groups have"} different marks for similar deductions`}
+            </p>
+          )}
+          <p className="mt-2 text-sm text-muted">
+            Automated grouping can miss equivalent answers or differently worded reasons. Review every deduction before export.
           </p>
         </div>
-        <ExportLinks assignmentId={assignment.id} />
-      </div>
+        <div>
+          <h3 className="mb-3 font-semibold">Score distribution</h3>
+          <ul className="space-y-2">
+            {bands.map((band) => (
+              <li key={band.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)_3rem] items-center gap-2 text-sm tabular-nums">
+                <span>{band.label}</span>
+                <div className="h-2 rounded-full bg-canvas" aria-hidden="true">
+                  <div className="h-full rounded-full bg-mark"
+                    style={{ width: `${100 * band.count / Math.max(1, graded.length)}%` }} />
+                </div>
+                <span className="text-right">{band.count}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <AssignmentNav assignmentId={assignment.id} current="review" />
-
-      {graded.length < 2 ? (
+      <h2 className="text-lg font-semibold">Deductions ({clusters.length} {clusters.length === 1 ? "group" : "groups"})</h2>
+      {clusters.length === 0 ? (
         <section className="card px-5 py-8">
-          <p className="font-semibold">Need more graded papers</p>
-          <p className="mt-2 text-sm text-muted">
-            Grade at least two submissions to compare deductions across the stack.
-          </p>
+          <p className="text-sm text-muted">No deductions to review. Full-credit papers appear in Submissions.</p>
         </section>
       ) : (
-        <>
-          <section className="card overflow-hidden">
-            <div className="border-b border-line px-5 py-3">
-              <h2 className="text-sm font-semibold">Score distribution</h2>
-              <p className="text-sm text-muted">
-                {graded.length} graded ·{" "}
-                {inconsistent.length === 0
-                  ? "No repeated-deduction score conflicts found"
-                  : `${inconsistent.length} ${inconsistent.length === 1 ? "cluster needs" : "clusters need"} a look`}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                Automated grouping can miss equivalent answers or differently worded reasons. Review every deduction before export.
-              </p>
-            </div>
-            <ul className="grid gap-0 sm:grid-cols-4">
-              {bands.map((band) => (
-                <li key={band.label} className="border-b border-line px-5 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-                  <p className="text-xs font-semibold text-muted">{band.label}</p>
-                  <p className="mt-1 font-mono text-xl tabular-nums text-mark">{band.count}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {clusters.length === 0 ? (
-            <section className="card px-5 py-8">
-              <p className="text-sm text-muted">No deductions yet. Full-credit papers will not appear here.</p>
-            </section>
-          ) : (
-            <section className="space-y-3">
-              {clusters.map((cluster) => (
-                <article key={`${cluster.criterionId}-${cluster.fingerprint}`} className="card px-5 py-5">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold">{cluster.criterionLabel}</p>
-                      <p className="mt-1 text-sm leading-6">{cluster.sampleReason}</p>
-                    </div>
-                    {cluster.inconsistent ? (
-                      <span className="status status-bad">
-                        {formatPoints(cluster.minPoints)}–{formatPoints(cluster.maxPointsAwarded)} pts
-                      </span>
-                    ) : cluster.comparable ? (
-                      <span className="status status-ok">Same mark</span>
-                    ) : (
-                      <span className="status">Single case</span>
-                    )}
-                  </div>
-                  <ul className="mt-4 space-y-2">
-                    {cluster.rows.map((row) => (
-                      <li key={row.submissionId} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                        <Link
-                          href={`/assignments/${assignment.id}/submissions/${row.submissionId}`}
-                          className="font-semibold hover:underline"
-                        >
-                          {row.studentName}
-                        </Link>
-                        <p className="font-mono tabular-nums text-mark">
-                          {formatScore(row.pointsAwarded, row.maxPoints)}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </section>
-          )}
-        </>
+        <section className="space-y-3">
+          {clusters.map((cluster) => (
+            <article key={`${cluster.criterionId}-${cluster.fingerprint}`} className="card px-5 py-5 [overflow-wrap:anywhere]">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="font-semibold">{cluster.criterionLabel}</p>
+                  <p className="mt-1 text-sm leading-6">{cluster.sampleReason}</p>
+                </div>
+                {cluster.inconsistent ? (
+                  <span className="status status-bad">
+                    Different marks · {formatPoints(cluster.minPoints)}–{formatPoints(cluster.maxPointsAwarded)} pts
+                  </span>
+                ) : cluster.comparable ? (
+                  <span className="status status-ok">Same mark</span>
+                ) : (
+                  <span className="status">Single case</span>
+                )}
+              </div>
+              <ul className="mt-4 divide-y divide-line border-t border-line">
+                {cluster.rows.map((row) => (
+                  <li key={row.submissionId} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                    <Link
+                      href={`/assignments/${assignment.id}/submissions/${row.submissionId}#criterion-${row.criterionId}`}
+                      className="font-medium underline underline-offset-4"
+                    >
+                      {row.studentName}
+                    </Link>
+                    <p className="tabular-nums text-mark">
+                      {formatScore(row.pointsAwarded, row.maxPoints)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
       )}
     </div>
   );

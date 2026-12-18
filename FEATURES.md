@@ -18,7 +18,7 @@ Living list of what is built and what should come next. Update this file wheneve
 - Math-aware grading instructions require independent verification, accept equivalent formulas, and account for flattened PDF superscripts before deducting points
 - Show total score, per-criterion marks, and an explanation for every deduction
 - Quote evidence from the student work next to each mark
-- Sidebar navigation across courses, assignments, overview, and submissions
+- Course navigation with assignment tabs for setup, submissions and review
 - Rubric generation uses point values stated on the questions
 - Instructor override of any criterion score, with a required note
 - Re-run grading on a single submission after rubric edits
@@ -32,8 +32,14 @@ Living list of what is built and what should come next. Update this file wheneve
 - Submission names match the course roster when filenames look like student names
 - Class-wide review of similar deductions and a score distribution, with honest single-case labels and a warning that automated grouping cannot replace human review
 - Export for Canvas and Gradescope in addition to the GradeLens roster CSV
-- Courses dashboard as the post-login home, with a course workspace sidebar
-- Course overview, gradebook, roster profiles, calendar, and analytics
+- Searchable dashboard separates active and archived courses with direct links to each roster and assignment list
+- Course overview shows saved grades out of received submissions for each assignment and puts every assignment with matching issues or grading failures first
+- Gradebook and roster profiles, with course analytics under Course settings → Archived views
+- Sort assignments by due date or creation date. Legacy calendar links open the due-date view
+- Search submissions by student or file and filter by attention, grading eligibility or saved grade
+- Review score distributions and jump from a deduction to the corresponding criterion beside the student work
+- One Export menu for GradeLens, Canvas and Gradescope CSV files
+- Confirm rubric replacement when saved grades exist. Both saving and regenerating clear grades and overrides
 - Login branding, remember me, stale-session recovery, email verification, and password reset by email
 - Production hosting with Neon PostgreSQL and S3-compatible object storage, plus invite-only signup on a public URL
 - Personal Groq, OpenAI, or Anthropic API keys in Account settings (encrypted at rest; server .env is a fallback)

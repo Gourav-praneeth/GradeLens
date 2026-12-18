@@ -40,6 +40,7 @@ Keep this table synchronized with the GradeLens Roadmap Project whenever work st
 | --- | --- | --- | --- | --- | --- |
 | [#5 — Responsive grading workspace](https://github.com/Gourav-praneeth/GradeLens/issues/5) | Gourav | In Review | Coordinate with #2 and #10 | [PR #17](https://github.com/Gourav-praneeth/GradeLens/pull/17) | 2026-12-17 |
 | [#7 — Simplify course views and remove placeholders](https://github.com/Gourav-praneeth/GradeLens/issues/7) | Gourav | In Review | #5 | [PR #17](https://github.com/Gourav-praneeth/GradeLens/pull/17) | 2026-12-17 |
+| [#12 — Detect handwritten submissions and score them 0](https://github.com/Gourav-praneeth/GradeLens/issues/12) | Dyuti | In Review | None | [PR #18](https://github.com/Gourav-praneeth/GradeLens/pull/18) | 2026-12-18 |
 | [#15 — Document the issue-to-PR collaboration workflow](https://github.com/Gourav-praneeth/GradeLens/issues/15) | Gourav | In Review | None | [PR #16](https://github.com/Gourav-praneeth/GradeLens/pull/16) | 2026-12-14 |
 
 ## GitHub workflow

@@ -329,7 +329,8 @@ export const HELP_SECTIONS: HelpSection[] = [
         label: "Files",
         requirement: "Required",
         description: "One or more student PDF, TXT, or Markdown submissions.",
-        details: "Each file is limited to 10 MB. Use SIS_LOGIN_ID__paper.pdf for deterministic bulk matching.",
+        details:
+          "Each file is limited to 10 MB. Use SIS_LOGIN_ID__paper.pdf for deterministic bulk matching. Handwritten or scanned PDFs are flagged and score 0 unless a grader clears the flag.",
       },
       {
         id: "submission-manifest",

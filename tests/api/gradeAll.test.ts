@@ -58,6 +58,11 @@ describe("bulk grading identity guard", () => {
         where: expect.objectContaining({
           studentId: { not: null },
           matchStatus: "matched",
+          // Flagged handwritten papers are included even without text, to be scored 0.
+          OR: [
+            { extractedText: { not: "" } },
+            { handwrittenReason: { not: null }, handwrittenClearedAt: null },
+          ],
         }),
         take: 4,
       }),

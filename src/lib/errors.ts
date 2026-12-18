@@ -25,7 +25,7 @@ export function llmUserMessage(error: unknown): string {
 
 export function scanHelpText(warning: string | null): string {
   if (warning?.toLowerCase().includes("scan") || warning?.toLowerCase().includes("selectable text")) {
-    return "This PDF has no selectable text (it may be a scan). Paste the student work as text or upload a text-based PDF. Image grading is not available yet.";
+    return "This PDF has no selectable text, so it is treated as handwritten or scanned work and scored 0. GradeLens grades typed work only.";
   }
   return warning ?? "No text could be read from this file.";
 }

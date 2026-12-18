@@ -10,6 +10,7 @@ import { SubmissionList } from "@/components/SubmissionList";
 import { prisma } from "@/lib/db";
 import { formatScore } from "@/lib/format";
 import { scanHelpText } from "@/lib/errors";
+import { isHandwritingFlagged } from "@/lib/handwriting";
 import { requirePageAssignment, requirePageUser } from "@/lib/pageAuth";
 import { studentDisplayName } from "@/lib/roster";
 
@@ -17,7 +18,9 @@ export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ id: string }> };
 
-function statusLabel(status: string) {
+function statusLabel(status: string, handwritten: boolean) {
+  if (status === "handwritten") return "Handwritten — scored 0";
+  if (handwritten && status !== "grading") return "Handwritten";
   if (status === "graded") return "Graded";
   if (status === "grading") return "Grading";
   if (status === "failed") return "Failed";
@@ -50,26 +53,30 @@ export default async function SubmissionsPage({ params }: PageProps) {
 
   const papers = assignment.submissions.map((item) => {
     const needsMatch = item.matchStatus !== "matched" || !item.studentId;
-    const warning = item.extractedText.trim() ? null : scanHelpText(item.extractWarning) || "No readable text.";
+    const handwritten = isHandwritingFlagged(item);
+    const warning =
+      handwritten || item.extractedText.trim() ? null : scanHelpText(item.extractWarning) || "No readable text.";
     return {
       id: item.id,
       name: studentDisplayName(item),
       file: item.originalName + (item.source === "canvas" ? " · Canvas" : ""),
       needsMatch,
       warning,
-      status: statusLabel(item.status),
+      handwritten,
+      status: statusLabel(item.status, handwritten),
       score: item.gradeResult ? formatScore(item.gradeResult.totalAwarded, item.gradeResult.totalPossible) : null,
       ready: Boolean(assignment.rubric && !needsMatch && !warning && ["uploaded", "failed"].includes(item.status)),
     };
   });
   const priority = (paper: (typeof papers)[number]) =>
-    paper.needsMatch ? 0 : paper.status === "Failed" || paper.warning ? 1 : paper.ready ? 2 : 3;
+    paper.needsMatch ? 0 : paper.status === "Failed" || paper.warning || paper.handwritten ? 1 : paper.ready ? 2 : 3;
   papers.sort((a, b) => priority(a) - priority(b));
   const ready = papers.filter((paper) => paper.ready).length;
   const graded = papers.filter((paper) => paper.score).length;
   const issues = [
     { count: papers.filter((paper) => paper.needsMatch).length, label: "unmatched" },
     { count: papers.filter((paper) => paper.warning).length, label: "without text" },
+    { count: papers.filter((paper) => paper.handwritten).length, label: "handwritten" },
     { count: papers.filter((paper) => paper.status === "Failed").length, label: "failed" },
   ].filter(({ count }) => count > 0);
   const roster =

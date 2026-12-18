@@ -23,6 +23,7 @@ model User {
   authTokens        AuthToken[]
   memberships       CourseMember[]
   feedback          Feedback[]
+  handwritingClears Submission[]   @relation("HandwritingClearedBy")
 }
 
 model AuthToken {
@@ -138,25 +139,31 @@ model RubricCriterion {
 }
 
 model Submission {
-  id                 String       @id @default(cuid())
-  assignmentId       String
-  assignment         Assignment   @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  studentId          String?
-  student            Student?     @relation(fields: [studentId], references: [id], onDelete: SetNull)
-  studentLabel       String
-  originalName       String
+  id                     String       @id @default(cuid())
+  assignmentId           String
+  assignment             Assignment   @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId              String?
+  student                Student?     @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  studentLabel           String
+  originalName           String
   // Provider-neutral object key. The historical name is kept to avoid a data migration.
-  storedPath         String
-  extractedText      String       @default("")
-  extractWarning     String?
-  status             String       @default("uploaded")
-  source             String       @default("upload")
-  canvasSubmissionId String?
-  canvasSubmittedAt  DateTime?
-  matchMethod        String?
-  matchStatus        String       @default("unmatched")
-  createdAt          DateTime     @default(now())
-  gradeResult        GradeResult?
+  storedPath             String
+  extractedText          String       @default("")
+  extractWarning         String?
+  status                 String       @default("uploaded")
+  source                 String       @default("upload")
+  canvasSubmissionId     String?
+  canvasSubmittedAt      DateTime?
+  matchMethod            String?
+  matchStatus            String       @default("unmatched")
+  // Set when detection decides the work is handwritten or scanned; such work is scored 0.
+  handwrittenReason      String?
+  // A grader who clears the flag lets the submission be graded normally.
+  handwrittenClearedAt   DateTime?
+  handwrittenClearedById String?
+  handwrittenClearedBy   User?        @relation("HandwritingClearedBy", fields: [handwrittenClearedById], references: [id], onDelete: SetNull)
+  createdAt              DateTime     @default(now())
+  gradeResult            GradeResult?
 
   @@unique([assignmentId, canvasSubmissionId])
 }

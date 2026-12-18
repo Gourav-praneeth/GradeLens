@@ -6,6 +6,7 @@ import { requireCanvasCredentials } from "./canvasCredentials";
 import { prisma } from "./db";
 import { extractDocument } from "./extract";
 import { deleteUploads, saveUpload } from "./files";
+import { handwritingUploadWarning } from "./handwriting";
 
 export type CanvasSubmissionImportResult = {
   imported: number;
@@ -132,6 +133,9 @@ export async function importCanvasSubmissions(
               storedPath,
               extractedText: extracted.text,
               extractWarning: extracted.warning,
+              handwrittenReason: extracted.handwriting.reason,
+              handwrittenClearedAt: null,
+              handwrittenClearedById: null,
               canvasSubmittedAt: submittedAt,
               matchStatus,
               matchMethod: student ? "canvas_user_id" : null,
@@ -161,6 +165,7 @@ export async function importCanvasSubmissions(
             storedPath,
             extractedText: extracted.text,
             extractWarning: extracted.warning,
+            handwrittenReason: extracted.handwriting.reason,
             source: "canvas",
             canvasSubmissionId: file.canvasSubmissionId,
             canvasSubmittedAt: submittedAt,
@@ -177,7 +182,9 @@ export async function importCanvasSubmissions(
       }
       if (student) usedStudentIds.add(student.id);
       if (!student) result.unmatched += 1;
-      if (extracted.warning) {
+      if (extracted.handwriting.flagged) {
+        result.warnings.push(`${file.filename}: ${handwritingUploadWarning}`);
+      } else if (extracted.warning) {
         result.warnings.push(`${file.filename}: ${extracted.warning}`);
       }
     } catch (error) {

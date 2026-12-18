@@ -372,3 +372,43 @@ export function GradeOneButton({
     </div>
   );
 }
+
+export function ClearHandwritingButton({
+  assignmentId,
+  submissionId,
+}: {
+  assignmentId: string;
+  submissionId: string;
+}) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onClick() {
+    setError(null);
+    setPending(true);
+    try {
+      const response = await fetch(
+        `/api/assignments/${assignmentId}/submissions/${submissionId}/handwriting`,
+        { method: "DELETE" },
+      );
+      if (!response.ok) {
+        throw new Error(await readError(response));
+      }
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not clear the flag.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <div>
+      <button className="btn btn-ghost" type="button" onClick={onClick} disabled={pending}>
+        {pending ? "Clearing…" : "Not handwritten — grade normally"}
+      </button>
+      {error ? <p className="mt-2 text-sm text-pen">{error}</p> : null}
+    </div>
+  );
+}

@@ -12,11 +12,12 @@ type Paper = {
   score: string | null;
   needsMatch: boolean;
   warning: string | null;
+  handwritten: boolean;
   ready: boolean;
 };
 
 function needsAttention(paper: Paper) {
-  return paper.needsMatch || Boolean(paper.warning) || paper.status === "Failed";
+  return paper.needsMatch || Boolean(paper.warning) || paper.handwritten || paper.status === "Failed";
 }
 
 export function SubmissionList({ assignmentId, papers, roster }: {

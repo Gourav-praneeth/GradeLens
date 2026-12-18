@@ -41,3 +41,9 @@ export function assembleGradeScores(
     };
   });
 }
+
+export function verifyEvidenceQuote(studentText: string, quote: string): boolean {
+  const normalize = (value: string) => value.normalize("NFKC").replace(/\s+/g, " ").trim();
+  const normalized = normalize(quote);
+  return normalized.length > 0 && normalize(studentText).includes(normalized);
+}

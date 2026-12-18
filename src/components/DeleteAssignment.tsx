@@ -30,7 +30,7 @@ export function DeleteAssignment({ assignmentId, title }: { assignmentId: string
   return (
     <div>
       <button className="btn btn-danger" type="button" onClick={onDelete} disabled={pending}>
-        {pending ? "Deleting…" : "Delete"}
+        {pending ? "Deleting…" : "Delete assignment"}
       </button>
       {error ? <p className="mt-2 text-sm text-pen">{error}</p> : null}
     </div>

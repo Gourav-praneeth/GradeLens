@@ -80,7 +80,7 @@ If email is not configured, the page explains that this server cannot send mail.
 
 ### Feedback
 
-1. In the course sidebar, **Feedback** is above **Account**.
+1. Open the avatar menu and choose **Feedback**.
 2. Describe the issue (at least 10 characters) and **Send feedback**. Other users never see that note.
 3. **Feedback** is visible to every signed-in user so they can submit a note; only the site admin sees **Inbox**.
 4. When `FEEDBACK_ADMIN_EMAIL` is configured, only that account can open **Inbox** / `/admin/feedback` and mark items done. If it is unset, the first GradeLens account is the fallback admin.
@@ -96,12 +96,15 @@ If email is not configured, the page explains that this server cannot send mail.
 3. Choose `Fall 2026` from the semester dropdown and select a named course color.
 4. Submit. You should be on the course page as **Instructor**.
 
-The course appears in the sidebar and on `/courses`.
+The course appears on the dashboard.
 
 **Checks**
 
 - The dashboard identifies your role as **Instructor** and course cards carry an Instructor or TA badge.
-- Course colors have clearly different hues and appear as a bold card header and course-rail marker.
+- Course colors have clearly different hues and appear as a stripe at the top of each card and course-rail marker.
+- Search by semester and clear the search. Check that active courses precede archived courses and that the student and assignment counts open their respective pages.
+- On the overview, verify that every flagged assignment appears first and that Resolve opens the submission list. Compare the graded count with Assignments.
+- Open the account menu, press Escape, and check that focus returns to the avatar. Reopen it and click outside to dismiss.
 - The empty dashboard never shows two Add course buttons.
 
 ### Roster
@@ -167,7 +170,7 @@ If the TA already has an account before you invite them, inviting that email add
 
 ## 3. Create an assignment
 
-From the course page, **New assignment**, or sidebar **New assignment** (pick the course).
+From the course overview or Assignments, select **Create assignment**.
 
 1. Title: `Assignment 1`.
 2. Course: `CSE230`.
@@ -201,18 +204,18 @@ On the assignment overview:
    - Q2 (b) — 0.5
    - Total **3 pts** (not rounded up to 10 or 100)
 
-3. Edit a label or full-credit description if it looks off. You can **Add criterion** or **Remove**.
-4. **Save rubric**. Status on the home list should become **Ready**.
+3. Edit a label or full-credit description if it looks off. You can **Add criterion** or **Remove criterion**.
+4. **Save rubric**. Reopen the assignment and verify your edits.
 
-Until you save, **Go to submissions** stays unavailable and grading is blocked.
+Generation saves immediately. Check that **Go to submissions** appears and that manually edited criteria persist after saving.
 
-**After you already have grades:** saving the rubric again **clears existing grades**. The notice tells you to grade submissions again. That is expected.
+With fictional graded submissions, cancel both Save and Regenerate. Confirm the scores and overrides remain. Accepting either action replaces the rubric and clears grades and overrides.
 
 ---
 
 ## 5. Submissions
 
-Open **Submissions**.
+Open **Submissions**. Verify the first upload form is expanded. After adding papers, test student search, filename search, the status filters and Clear filters. Check that the bulk grading count stays independent of the filtered list.
 
 ### Upload and roster matching
 
@@ -351,7 +354,7 @@ The sample set is small; you may see one cluster around Q1(b) (Jordan and Sam) a
 
 ## 9. Export
 
-From overview, submissions, or review, download:
+Open **Export** from Assignment, Submissions or Review. Check keyboard navigation and Escape, then download each format.
 
 | Button           | File name pattern              | Contents |
 |------------------|--------------------------------|----------|
@@ -374,10 +377,10 @@ Open each file in a spreadsheet.
 
 **Checks**
 
-- Course sidebar: Overview, Assignments, Roster, Grades, Calendar, Analytics, Teaching staff, and Course settings.
+- The course sidebar contains Overview, Assignments, Roster, Grades, Teaching staff, Course settings and Help. Open Analytics under Archived views. Old calendar links should open Assignments sorted by due date, with undated work last.
 - While signed in, **Help / Documentation** opens `/help` instead of redirecting to Courses. The field guide covers accounts, courses, roster, assignments, rubric, grading, feedback, and exports.
 - Courses home: search, role summary, one Add course action, and distinctive course cards.
-- **Delete** on the assignment overview asks for confirmation, then returns home. The assignment is gone from the sidebar.
+- **Delete assignment** asks for confirmation, then returns home. Confirm the assignment disappears from the course.
 
 TAs see the same grading UI. Only the course instructor manages TA invites.
 

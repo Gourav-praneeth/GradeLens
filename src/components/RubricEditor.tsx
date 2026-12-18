@@ -4,20 +4,18 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { formatPoints } from "@/lib/format";
 import { readError } from "@/lib/api";
+import type { RubricDraftCriterion } from "@/lib/types";
 
-export type RubricRow = {
-  id?: string;
-  label: string;
-  maxPoints: number;
-  fullCreditDescription: string;
-};
+export type RubricRow = RubricDraftCriterion & { id?: string };
 
 export function RubricEditor({
   assignmentId,
   initialCriteria,
+  hasGrades,
 }: {
   assignmentId: string;
   initialCriteria: RubricRow[];
+  hasGrades: boolean;
 }) {
   const router = useRouter();
   const [criteria, setCriteria] = useState<RubricRow[]>(
@@ -38,6 +36,7 @@ export function RubricEditor({
   }
 
   async function generate() {
+    if (hasGrades && !window.confirm("Regenerate the rubric and clear all grades and overrides for this assignment? You will need to grade again.")) return;
     setError(null);
     setNotice(null);
     setGenerating(true);
@@ -52,7 +51,7 @@ export function RubricEditor({
       if (data.criteria?.length) {
         setCriteria(data.criteria);
       }
-      setNotice("Rubric generated from the official solutions. Edit anything that looks off, then save.");
+      setNotice("Rubric generated and saved. Review the criteria and save any edits.");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not generate a rubric.");
@@ -62,6 +61,7 @@ export function RubricEditor({
   }
 
   async function save() {
+    if (hasGrades && !window.confirm("Save this rubric and clear all grades and overrides for this assignment? You will need to grade again.")) return;
     setError(null);
     setNotice(null);
     setSaving(true);
@@ -74,7 +74,7 @@ export function RubricEditor({
       if (!response.ok) {
         throw new Error(await readError(response));
       }
-      setNotice("Rubric saved. Existing grades were cleared. Grade submissions again to apply the new criteria.");
+      setNotice(hasGrades ? "Rubric saved. Regrade submissions to apply the new criteria." : "Rubric saved.");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save the rubric.");
@@ -88,16 +88,22 @@ export function RubricEditor({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Rubric</h2>
-          <p className="text-sm text-muted">Generate from the solutions, then edit criteria and points.</p>
+          <p className="text-sm text-muted">Review criteria and point values before grading.</p>
         </div>
-        <p className="font-mono text-sm tabular-nums text-mark">{formatPoints(total)} pts total</p>
+        <button className="btn btn-ghost" type="button" onClick={generate} disabled={generating || saving}>
+          {generating ? "Generating…" : initialCriteria.length ? "Regenerate from solutions" : "Generate rubric"}
+        </button>
+        <p className="text-sm font-semibold tabular-nums text-mark">{formatPoints(total)} pts total</p>
       </div>
 
+      {hasGrades && (
+        <p className="text-sm font-medium text-pen">Saving or regenerating clears all grades and overrides for this assignment.</p>
+      )}
       <div className="space-y-3">
         {criteria.map((row, index) => (
-          <article key={row.id ?? `new-${index}`} className="grid gap-3 rounded-lg border border-line bg-canvas/60 p-4 sm:grid-cols-[1fr_7rem]">
+          <article key={row.id ?? `new-${index}`} className="grid gap-3 border-t border-line py-4 sm:grid-cols-[minmax(0,1fr)_7rem]">
             <label>
-              <span className="field-label">Criterion</span>
+              <span className="field-label">Criterion {index + 1}</span>
               <input
                 className="field"
                 value={row.label}
@@ -110,8 +116,8 @@ export function RubricEditor({
               <input
                 className="field font-mono"
                 type="number"
-                min={0.5}
-                step={0.5}
+                min={0}
+                step="any"
                 value={row.maxPoints}
                 onChange={(event) => update(index, { maxPoints: Number(event.target.value) })}
               />
@@ -127,28 +133,26 @@ export function RubricEditor({
             </label>
             <div className="sm:col-span-2">
               <button
-                className="btn btn-danger"
+                className="text-sm text-pen underline underline-offset-4 cursor-pointer"
                 type="button"
                 onClick={() => setCriteria((rows) => (rows.length === 1 ? [emptyRow()] : rows.filter((_, i) => i !== index)))}
               >
-                Remove
+                Remove criterion
               </button>
             </div>
           </article>
         ))}
       </div>
 
-      {error ? <p className="text-sm text-pen">{error}</p> : null}
-      {notice ? <p className="text-sm text-mark">{notice}</p> : null}
+      {error ? <p role="alert" className="text-sm text-pen">{error}</p> : null}
+      {notice ? <p role="status" className="text-sm text-mark">{notice}</p> : null}
+
 
       <div className="flex flex-wrap gap-3">
         <button className="btn btn-ghost" type="button" onClick={() => setCriteria((rows) => [...rows, emptyRow()])}>
           Add criterion
         </button>
-        <button className="btn btn-ghost" type="button" onClick={generate} disabled={generating}>
-          {generating ? "Generating…" : initialCriteria.length ? "Regenerate from solutions" : "Generate rubric"}
-        </button>
-        <button className="btn btn-primary" type="button" onClick={save} disabled={saving}>
+        <button className="btn btn-primary" type="button" onClick={save} disabled={saving || generating}>
           {saving ? "Saving…" : "Save rubric"}
         </button>
       </div>

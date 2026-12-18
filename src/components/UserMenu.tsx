@@ -1,17 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AuthUser } from "@/lib/auth";
 import { initials } from "@/lib/display";
 
 export function UserMenu({ user, isAdmin = false }: { user: AuthUser; isAdmin?: boolean }) {
   const [open, setOpen] = useState(false);
 
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [open]);
+
   return (
-    <div className="user-menu">
+    <div
+      className="user-menu"
+      ref={menu}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
       <button
         type="button"
+        ref={trigger}
+        aria-label={`Account menu for ${user.name}`}
         className="avatar-btn"
         aria-expanded={open}
         aria-haspopup="menu"

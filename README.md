@@ -39,7 +39,7 @@ Typical LLM grading demos stop at a single score. GradeLens is built around the 
 - Instructor and TA accounts with course-scoped permissions
 - Invite-by-email TA onboarding and optional deployment-wide signup code
 - Email verification and password reset when Resend is configured
-- Course dashboard, roster profiles, gradebook, calendar, and analytics
+- Course dashboard, roster profiles, gradebook, due-date sorting, and archived analytics
 
 ### Assignments and rubrics
 

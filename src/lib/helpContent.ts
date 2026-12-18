@@ -283,7 +283,7 @@ export const HELP_SECTIONS: HelpSection[] = [
   {
     id: "rubric",
     title: "Rubric",
-    summary: "Define exactly how points are awarded before grading submissions.",
+    summary: "Define how points are awarded. Saving or regenerating a rubric clears existing grades and overrides.",
     fields: [
       {
         id: "rubric-criterion",
@@ -335,7 +335,7 @@ export const HELP_SECTIONS: HelpSection[] = [
         id: "submission-manifest",
         label: "Manifest CSV",
         requirement: "Optional",
-        description: "Maps each uploaded filename to a SIS login, student ID, or email.",
+        description: "Expand Use a matching manifest to map each filename to a SIS login, Canvas user ID, student ID, or email.",
         example: "filename,sis_login_id\npaper.pdf,achen",
       },
       {
@@ -395,7 +395,7 @@ export const HELP_SECTIONS: HelpSection[] = [
         id: "export-format",
         label: "Export format",
         requirement: "Optional",
-        description: "Choose GradeLens CSV, Canvas CSV, or Gradescope CSV based on where the grades will be used.",
+        description: "Open Export and choose GradeLens CSV, Canvas CSV, or Gradescope CSV. Exports cover the whole assignment.",
         details: "Export links download data; they do not modify grades.",
       },
     ],

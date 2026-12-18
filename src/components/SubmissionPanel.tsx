@@ -59,29 +59,8 @@ export function SubmissionUploader({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
-      {roster.length > 0 ? (
-        <label className="block max-w-sm">
-          <span className="field-label">Student on roster</span>
-          <select className="field" name="studentId" defaultValue="">
-            <option value="">Match from filename</option>
-            {roster.map((student) => (
-              <option key={student.id} value={student.id}>
-                {student.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      ) : null}
-      <label className="block max-w-sm">
-        <span className="field-label">Student name</span>
-        <input
-          className="field"
-          name="studentLabel"
-          placeholder={roster.length > 0 ? "Optional if the file name matches the roster" : "Optional if you upload several files"}
-        />
-      </label>
       <label className="file-well text-sm text-muted">
-        <span>Files (PDF or .txt)</span>
+        <span>Files (PDF, TXT or Markdown)</span>
         <input
           type="file"
           name="files"
@@ -90,19 +69,45 @@ export function SubmissionUploader({
           required
         />
       </label>
-      <label className="block max-w-sm">
-        <span className="field-label">Manifest CSV (optional)</span>
-        <input
-          className="field"
-          type="file"
-          name="manifest"
-          accept=".csv,text/csv"
-        />
-        <span className="mt-1 block text-xs text-muted">
-          Headers: filename plus sis_login_id (preferred), canvas_user_id, student_id, or email.
-        </span>
-      </label>
-      <p className="text-xs text-muted">
+      <div className="grid gap-3 md:grid-cols-2">
+        {roster.length > 0 ? (
+          <label className="block min-w-0">
+            <span className="field-label">Student on roster</span>
+            <select className="field" name="studentId" defaultValue="">
+              <option value="">Match from filename</option>
+              {roster.map((student) => (
+                <option key={student.id} value={student.id}>
+                  {student.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        <label className="block min-w-0">
+          <span className="field-label">Student name</span>
+          <input
+            className="field"
+            name="studentLabel"
+            placeholder={roster.length > 0 ? "Optional if the file name matches the roster" : "Optional if you upload several files"}
+          />
+        </label>
+      </div>
+      <details className="text-sm">
+        <summary className="cursor-pointer font-medium">Use a matching manifest</summary>
+        <label className="block min-w-0">
+          <span className="field-label">Manifest CSV (optional)</span>
+          <input
+            className="field"
+            type="file"
+            name="manifest"
+            accept=".csv,text/csv"
+          />
+          <span className="mt-1 block text-xs text-muted">
+            Headers: filename plus sis_login_id (preferred), canvas_user_id, student_id, or email.
+          </span>
+        </label>
+      </details>
+      <p className="text-xs text-muted [overflow-wrap:anywhere]">
         For automatic matching, name each file <code>SIS_LOGIN_ID__paper.pdf</code>. Exact student
         ID, email, and unique full-name filenames are also supported.
       </p>
@@ -187,7 +192,7 @@ export function CanvasSubmissionImporter({
             placeholder="67890"
           />
         </label>
-        <button className="btn btn-primary" type="submit" disabled={pending}>
+        <button className="btn btn-ghost" type="submit" disabled={pending}>
           {pending ? "Importing…" : "Import from Canvas"}
         </button>
       </div>
@@ -237,8 +242,8 @@ export function SubmissionMatchForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex min-w-64 flex-wrap items-center justify-end gap-2">
-      <select className="field max-w-56" name="studentId" required defaultValue="">
+    <form onSubmit={onSubmit} className="mt-2 flex min-w-0 flex-wrap items-center gap-2 text-sm">
+      <select aria-label="Match to roster student" className="field max-w-56" name="studentId" required defaultValue="">
         <option value="" disabled>
           Choose student
         </option>
@@ -251,7 +256,7 @@ export function SubmissionMatchForm({
           </option>
         ))}
       </select>
-      <button className="btn btn-primary" type="submit" disabled={pending}>
+      <button className="btn btn-ghost" type="submit" disabled={pending}>
         {pending ? "Saving…" : "Match"}
       </button>
       {error ? <p className="basis-full text-right text-sm text-pen">{error}</p> : null}
@@ -316,7 +321,7 @@ export function GradeAllButton({ assignmentId, disabled }: { assignmentId: strin
 
   return (
     <div className="space-y-2">
-      <button className="btn btn-ghost" type="button" onClick={onClick} disabled={disabled || pending}>
+      <button className="btn btn-primary" type="button" onClick={onClick} disabled={disabled || pending}>
         {pending ? "Grading…" : "Grade ungraded"}
       </button>
       {error ? <p className="text-sm text-pen">{error}</p> : null}

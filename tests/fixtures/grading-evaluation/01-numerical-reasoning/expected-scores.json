@@ -1,0 +1,291 @@
+{
+  "rubric": [
+    {
+      "label": "Q1",
+      "maxPoints": 5,
+      "fullCreditDescription": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Finds total power of 60 W without completing the energy calculation."
+        },
+        {
+          "points": 4,
+          "description": "Uses the correct watt-hour method but makes a minor numerical or conversion error."
+        }
+      ]
+    },
+    {
+      "label": "Q2",
+      "maxPoints": 5,
+      "fullCreditDescription": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036.",
+      "partialCreditLevels": [
+        {
+          "points": 2,
+          "description": "Identifies multiplication by the rate but does not carry it out."
+        },
+        {
+          "points": 4,
+          "description": "Computes $0.036 but gives an incorrect or missing conversion to cents."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "studentId": "eval01",
+      "filename": "eval01__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval02",
+      "filename": "eval02__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval03",
+      "filename": "eval03__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036."
+        }
+      ],
+      "total": 10
+    },
+    {
+      "studentId": "eval04",
+      "filename": "eval04__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Computes $0.036 but gives an incorrect or missing conversion to cents."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval05",
+      "filename": "eval05__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Uses the correct watt-hour method but makes a minor numerical or conversion error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036."
+        }
+      ],
+      "total": 9
+    },
+    {
+      "studentId": "eval06",
+      "filename": "eval06__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 5,
+          "rationale": "Computes 0.18 kWh from 60 W x 3 h = 180 Wh, or multiplies 0.06 kW by 3 h."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Identifies multiplication by the rate but does not carry it out."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval07",
+      "filename": "eval07__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Finds total power of 60 W without completing the energy calculation."
+        },
+        {
+          "criterion": "Q2",
+          "points": 5,
+          "rationale": "Computes 3.6 cents by multiplying 0.24 kWh by 15 cents per kWh, or by converting $0.036."
+        }
+      ],
+      "total": 7
+    },
+    {
+      "studentId": "eval08",
+      "filename": "eval08__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Uses the correct watt-hour method but makes a minor numerical or conversion error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Computes $0.036 but gives an incorrect or missing conversion to cents."
+        }
+      ],
+      "total": 8
+    },
+    {
+      "studentId": "eval09",
+      "filename": "eval09__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Finds total power of 60 W without completing the energy calculation."
+        },
+        {
+          "criterion": "Q2",
+          "points": 4,
+          "rationale": "Computes $0.036 but gives an incorrect or missing conversion to cents."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval10",
+      "filename": "eval10__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 4,
+          "rationale": "Uses the correct watt-hour method but makes a minor numerical or conversion error."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Identifies multiplication by the rate but does not carry it out."
+        }
+      ],
+      "total": 6
+    },
+    {
+      "studentId": "eval11",
+      "filename": "eval11__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Finds total power of 60 W without completing the energy calculation."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Identifies multiplication by the rate but does not carry it out."
+        }
+      ],
+      "total": 4
+    },
+    {
+      "studentId": "eval12",
+      "filename": "eval12__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    },
+    {
+      "studentId": "eval13",
+      "filename": "eval13__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 2,
+          "rationale": "Finds total power of 60 W without completing the energy calculation."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval14",
+      "filename": "eval14__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 2,
+          "rationale": "Identifies multiplication by the rate but does not carry it out."
+        }
+      ],
+      "total": 2
+    },
+    {
+      "studentId": "eval15",
+      "filename": "eval15__01-numerical-reasoning.pdf",
+      "scores": [
+        {
+          "criterion": "Q1",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        },
+        {
+          "criterion": "Q2",
+          "points": 0,
+          "rationale": "No credit: blank or incorrect without qualifying work."
+        }
+      ],
+      "total": 0
+    }
+  ]
+}

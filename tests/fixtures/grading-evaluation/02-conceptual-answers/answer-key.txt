@@ -1,0 +1,8 @@
+Q1 (0 points): No credit: blank or incorrect without qualifying work.
+Q1 (2 points): States that the index helps the lookup without explaining why or naming a cost.
+Q1 (4 points): Explains the lookup mechanism but omits the insert cost.
+Q1 (5 points): Explains how the index locates matching rows without scanning every book and that inserts must update the index.
+Q2 (0 points): No credit: blank or incorrect without qualifying work.
+Q2 (2 points): Correctly says the author index alone is unsuitable.
+Q2 (4 points): Proposes indexing genre without explaining why the author index is unsuitable.
+Q2 (5 points): Explains that author ordering does not locate genre matches and proposes indexing genre.
